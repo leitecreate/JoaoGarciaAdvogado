@@ -14,7 +14,22 @@ const enter = "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-titulo" className="on-dark clip-hero bg-deep relative overflow-hidden text-ivory xl:h-[clamp(42rem,calc(100svh-var(--spacing-header)),50rem)]">
+    <section aria-labelledby="hero-titulo" className="on-dark clip-hero bg-deep relative isolate overflow-hidden text-ivory xl:h-[clamp(42rem,calc(100svh-var(--spacing-header)),50rem)]">
+      {/* Fundo do ofício: a sala real do escritório, escurecida, desfocada e tingida de marinho, só atrás do retrato.
+          A própria foto some por máscara antes do texto (o texto fica sobre o marinho liso, contraste AA) e no celular
+          ela se apaga de cima para baixo, deixando o título no liso. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent_35%,black)] xl:left-auto xl:w-1/2 xl:[mask-image:linear-gradient(to_right,transparent,black_55%)]"
+      >
+        <Image
+          src={photos.escritorio.src}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 50vw, 100vw"
+          className="scale-110 object-cover object-[75%_40%] opacity-20 mix-blend-luminosity brightness-[.55] blur-[5px] xl:opacity-35"
+        />
+      </div>
       {/* Abaixo de xl, a primeira tela segue o modelo do celular do estúdio (gmv.adv.br): tudo centralizado,
           selo, título, filete, texto em primeira pessoa, botão largo e a nota do Google logo abaixo. */}
       <div className="shell relative z-10 flex h-full flex-col items-center justify-center pt-10 pb-10 text-center xl:items-start xl:pt-0 xl:pb-notch xl:text-left">
@@ -72,7 +87,7 @@ export function Hero() {
       </svg>
 
       {/* Retrato recortado: passa da base do hero, que o corta, e assim a descida do parallax nunca mostra o fim da foto. */}
-      <Parallax className="relative mx-auto max-w-md xl:absolute xl:top-4 xl:right-[6%] xl:mx-0 xl:aspect-[4/5] xl:h-[112%] xl:max-w-none">
+      <Parallax className="relative mx-auto max-w-md xl:absolute xl:top-4 xl:right-[6%] xl:mx-0 xl:aspect-[1581/2159] xl:h-[106%] xl:max-w-none">
         {/* luz de recorte: separa o terno marinho do fundo marinho */}
         <span aria-hidden="true" className="bg-halo absolute inset-x-[-15%] top-[-8%] h-[85%]" />
         <HeroFrame className="absolute top-[36%] left-1/2 w-[108%] -translate-x-1/2 -translate-y-1/2" />
@@ -86,13 +101,13 @@ export function Hero() {
           fetchPriority="high"
           className="relative block h-auto w-full xl:h-full"
         />
-        <p className="absolute bottom-16 left-gutter flex items-center gap-3 rounded-full bg-navy-raised py-2 pr-5 pl-2 motion-safe:animate-float xl:top-[60%] xl:bottom-auto xl:left-[-3%]">
+        <p className="absolute bottom-16 left-gutter flex items-center gap-3 rounded-full bg-navy-raised py-2 pr-5 pl-2 xl:top-[60%] xl:bottom-auto xl:left-[-6%]">
           <span className="flex size-9 items-center justify-center rounded-full bg-navy-line">
             <ShieldCheck aria-hidden="true" className="size-5 text-gold" />
           </span>
           {site.registry.body} {site.registry.number}
         </p>
-        <Seal className="absolute top-[30%] right-[-6%] hidden size-36 xl:block" />
+        <Seal className="absolute top-[24%] right-[-8%] hidden size-36 xl:block" />
       </Parallax>
     </section>
   );

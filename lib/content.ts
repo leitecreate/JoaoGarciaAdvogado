@@ -147,14 +147,49 @@ export const network = {
   title: "Rede de atendimento em outras áreas",
   intro:
     "A sua dúvida não é empresarial? Fale comigo do mesmo jeito. Faço o primeiro atendimento nestas áreas e, quando o caso exige, indico um profissional parceiro, sempre com a sua concordância.",
-  areas: ["Direito do Trabalho", "Direito Previdenciário", "Civil e Contratual", "Família e Sucessões", "Direito Bancário", "Direito do Consumidor", "Direito Tributário", "Direito Criminal, por parceiros"],
+  // Texto de cada área abre no clique (<details>): fica no HTML para o Google mesmo fechado.
+  // TODO: o João revisar o texto de cada área.
+  areas: [
+    {
+      name: "Direito do Trabalho",
+      text: "Demissão, verbas rescisórias, horas extras, assédio e acordos trabalhistas. Oriento tanto o trabalhador quanto o empregador em Itajaí e região sobre direitos, prazos e o melhor caminho para o caso.",
+    },
+    {
+      name: "Direito Previdenciário",
+      text: "Aposentadoria, auxílio por incapacidade, auxílio-acidente, pensão por morte e benefícios negados pelo INSS. Analiso a sua situação e explico o que pode ser pedido e como.",
+    },
+    {
+      name: "Civil e Contratual",
+      text: "Contratos de compra e venda, locação e prestação de serviço, cobranças, indenizações e conflitos entre pessoas. Reviso o documento antes de assinar ou oriento quando o acordo já foi descumprido.",
+    },
+    {
+      name: "Família e Sucessões",
+      text: "Divórcio, pensão alimentícia, guarda, união estável, inventário e testamento. Um primeiro atendimento para entender o caso e conduzir a questão com cuidado e discrição.",
+    },
+    {
+      name: "Direito Bancário",
+      text: "Juros abusivos, revisão de financiamentos e empréstimos, cobranças indevidas, negativação e renegociação de dívidas com bancos. Analiso o contrato e mostro as alternativas.",
+    },
+    {
+      name: "Direito do Consumidor",
+      text: "Produto com defeito, serviço não prestado, cobrança indevida, problemas com compras online, planos e companhias aéreas. Oriento sobre os seus direitos e como fazer valer o que foi contratado.",
+    },
+    {
+      name: "Direito Tributário",
+      text: "Dívidas com a Receita, parcelamentos, autuações fiscais e planejamento tributário para pessoas e empresas. Avalio a situação e indico o caminho para regularizar ou reduzir a carga de impostos.",
+    },
+    {
+      name: "Direito Criminal, por parceiros",
+      text: "Inquéritos, defesa em processos criminais e acompanhamento em delegacia. Faço o primeiro contato e, com a sua concordância, encaminho o caso a um advogado criminalista parceiro de confiança.",
+    },
+  ],
   action: "Falar sobre outra área",
   topic: "outra área do Direito",
 };
 
 export const office = {
   title: "Presencial em Itajaí ou a distância",
-  // TODO: o João detalhar as modalidades de atendimento presencial e os dias.
+  // TODO: o João detalhar as modalidades de atendimento presencial.
   paragraphs: [
     "Meu escritório fica no bairro São João, em Itajaí. Atendo presencialmente empresas da cidade e da região.",
     "Se a sua empresa está em outra cidade, o atendimento é a distância, com o mesmo contato direto comigo.",
@@ -212,22 +247,12 @@ export const faqs = [
   },
 ];
 
+// Chamada final antes do rodapé. O rodapé não repete a chamada.
 export const contact = {
-  title: "O que aconteceu na sua empresa?",
-  bringLead: "Para a primeira conversa, tenha em mãos",
-  action: "Abrir o WhatsApp",
+  title: "Sua empresa precisa de orientação?",
+  text: "Me conte o que aconteceu. O primeiro contato é pelo WhatsApp, direto comigo.",
+  action: "Falar com o advogado",
 };
-
-// O seletor de assunto do contato. TODO: o João deve confirmar a lista de documentos de cada assunto.
-export const subjects = [
-  { id: "trabalhista", label: "Reclamação trabalhista", topic: "uma reclamação trabalhista", bring: "a notificação ou citação recebida, o contrato de trabalho e os recibos do funcionário" },
-  { id: "bloqueio", label: "Bloqueio na conta", topic: "um bloqueio na conta da empresa", bring: "o extrato com o bloqueio e qualquer intimação recebida" },
-  { id: "inadimplencia", label: "Cliente que não paga", topic: "um cliente que não paga", bring: "o contrato, as notas fiscais e as conversas sobre a dívida" },
-  { id: "dividas", label: "Dívidas com credores", topic: "as dívidas da empresa", bring: "a lista de débitos, os contratos e as cobranças recebidas" },
-  { id: "contrato", label: "Contrato", topic: "um contrato", bring: "a minuta ou o contrato assinado e o ponto que preocupa" },
-  { id: "tributario", label: "Débito tributário", topic: "débitos tributários", bring: "as notificações da Receita Federal ou da PGFN e os débitos em aberto" },
-  { id: "assessoria", label: "Assessoria mensal", topic: "assessoria jurídica mensal", bring: "um resumo da empresa: atividade, número de funcionários e principais contratos" },
-] as const;
 
 export const subjectMessage = (topic: string) =>
   `Olá, João. Vim pelo site e quero conversar sobre ${topic}.`;
@@ -254,10 +279,4 @@ export const seoFooter = {
     "Regularização de débitos tributários",
     "Transação tributária com a PGFN",
   ],
-};
-
-export const footer = {
-  title: "Sua empresa precisa de orientação?",
-  text: "Me conte o que aconteceu. O primeiro contato é pelo WhatsApp, direto comigo.",
-  action: "Falar com o advogado",
 };

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/layout/Icons";
-import { WhatsAppCta } from "@/components/layout/WhatsAppCta";
 import { nav } from "@/components/layout/nav";
-import { footer, seoFooter } from "@/lib/content";
+import { seoFooter } from "@/lib/content";
 import { creditLabel, creditUrl } from "@/lib/credit";
 import { mapsUrl, site, whatsappUrl } from "@/lib/site";
 
@@ -14,7 +13,7 @@ const linkClass = `${itemClass} transition-colors hover:text-gold`;
 const iconClass = "mt-0.5 size-5 shrink-0 text-gold";
 const titleClass = "text-small font-semibold tracking-wide text-gold uppercase";
 
-// Em toda a largura do site: chamada no topo, quatro colunas e o símbolo da logo no vão da chamada, longe do texto. No fim, uma barra só
+// Em toda a largura do site: quatro colunas (a chamada fica na seção de contato, logo acima). No fim, uma barra só
 // com o legal, as áreas atendidas (recolhidas) e o crédito.
 export function Footer() {
   return (
@@ -28,15 +27,7 @@ export function Footer() {
       />
       <span aria-hidden="true" className="block h-1 bg-gold" />
       <div className="px-gutter xl:px-20">
-        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 border-b border-navy-line py-12">
-          <div>
-            <h2 className="text-head font-semibold">{footer.title}</h2>
-            <p className="mt-2 text-mist">{footer.text}</p>
-          </div>
-          <WhatsAppCta label={footer.action} />
-        </div>
-
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1fr_0.8fr_1.3fr_1.5fr] lg:gap-14">
+        <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1fr_0.8fr_1.3fr_1.5fr] lg:gap-14">
           <div>
             <Image src="/brand/logo-clara.svg" alt={`${site.name}, advogado`} width={212} height={276} className="h-28 w-auto" />
             <p className="mt-4 font-semibold">{site.legalName}</p>
@@ -92,6 +83,10 @@ export function Footer() {
                   <br />
                   CEP {site.address.postalCode}
                 </address>
+              </li>
+              <li className={itemClass}>
+                <Clock aria-hidden="true" className={iconClass} />
+                {site.hours.label}
               </li>
               <li>
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} font-semibold text-gold hover:text-ivory`}>

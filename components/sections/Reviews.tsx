@@ -56,10 +56,7 @@ export function Reviews() {
             <li key={review.name} className="flex w-[min(21rem,84vw)] shrink-0 snap-start flex-col rounded-xl bg-paper p-6 text-navy">
               <div className="flex items-start gap-3">
                 <Avatar review={review} className="size-12 shrink-0" />
-                <p className="min-w-0 flex-1 leading-tight">
-                  <span className="block font-semibold">{review.name}</span>
-                  <span className="text-small text-navy-soft">{review.when}</span>
-                </p>
+                <p className="min-w-0 flex-1 self-center leading-tight font-semibold">{review.name}</p>
                 <GoogleIcon className="size-6 shrink-0" />
               </div>
               <StarRow className="mt-3 text-star" size="size-5" />

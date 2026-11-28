@@ -28,8 +28,13 @@ export const site = {
   geo: { lat: -26.9008214, lng: -48.6826435 },
   // Briefing: "Itajaí/SC e região", com atendimento remoto para outras localidades.
   areaServed: ["Itajaí", "Santa Catarina"],
-  // TODO: o cliente informou 07h às 22h, sem dizer os dias. Não publicar horário até confirmar.
-  hours: [] as { days: string; opens: string; closes: string }[],
+  // Horário do Perfil da Empresa no Google (print do Leite, 28/11/2026): segunda a sábado, 07h às 22h; domingo fechado.
+  hours: {
+    label: "Segunda a sábado, das 7h às 22h",
+    schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:00",
+    closes: "22:00",
+  },
 
   registry: { body: "OAB/SC", number: "71.983" },
   education: {

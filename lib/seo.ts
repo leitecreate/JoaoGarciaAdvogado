@@ -24,6 +24,9 @@ export function legalServiceJsonLd() {
       addressCountry: site.address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+    openingHoursSpecification: [
+      { "@type": "OpeningHoursSpecification", dayOfWeek: site.hours.schemaDays, opens: site.hours.opens, closes: site.hours.closes },
+    ],
     areaServed: site.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
     knowsAbout: ["Direito Empresarial", "Contratos", "Recuperação de créditos", "Direito do Trabalho"],
     sameAs: [site.social.instagram, site.social.google],

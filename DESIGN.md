@@ -108,7 +108,7 @@ Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (a Manrope 
 
 ## Suposições do briefing
 - Título do hero escrito pelo estúdio. A mensagem do cliente abre a seção seguinte. TODO: o João aprovar
-- Foto do hero: retrato recortado enviado pelo Leite em 06/11/2026 (`12-joao-garcia-hero-transparente-3200px.png`)
+- Foto do hero: retrato gerado no Gemini a partir de fotos reais e recortado no Photoroom (28/11/2026), `public/images/joao-garcia-hero.webp` 920×1150; original em `material-cliente/fotos-publicaveis/joao-garcia-hero-site.png`. Aguarda aprovação do cliente.
 - Selo "Nota 5,0" e avaliações como estavam no perfil em 31/10/2026. TODO: confirmar autorização com o João
 - Mapa do Brasil com pino em Itajaí: o briefing diz "outras localidades" a distância, sem fixar abrangência. TODO: o João confirmar
 - Pontos de "O que me diferencia", frases de abertura da Atuação e lista "tenha em mãos" escritos pelo estúdio. TODO: o João confirmar

@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { Notch } from "@/components/layout/Notch";
 import { ScrollWord } from "@/components/motion/ScrollMotion";
 import { SectionHeading } from "@/components/layout/SectionHeading";
@@ -53,6 +53,10 @@ export function Office() {
               {site.address.street}, {site.address.district}, {site.address.city}/{site.address.state}
             </span>
           </a>
+          <p data-reveal className="mt-3 flex items-start gap-3">
+            <Clock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-gold" />
+            {site.hours.label}
+          </p>
           <div data-reveal className="mt-8">
             <WhatsAppCta label="Agendar uma conversa" />
           </div>

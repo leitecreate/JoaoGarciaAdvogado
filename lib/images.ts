@@ -1,5 +1,5 @@
 // Todas as fotos do site em um lugar só. Origem: PNGs do cliente em material-cliente/recebido/imagens.
-// Para trocar, rode scripts/gerar-fotos.py e ajuste só esta lista. Sempre PNG: quem comprime é o next/image.
+// Para trocar, ajuste só esta lista. Não recomprimir antes: quem comprime é o next/image.
 export type Photo = {
   src: string;
   width: number;
@@ -8,8 +8,12 @@ export type Photo = {
 };
 
 export const photos = {
-  hero: { src: "/images/joao-garcia-hero.png", width: 2560, height: 3200, alt: "João Garcia de terno azul-marinho, camisa branca e gravata vinho, sorrindo" },
+  // Foto real de estúdio (fundo escuro), só com o fundo removido no Higgsfield (Seedream 5.5, 28/11/2026), rosto sem retoque.
+  // Origem: material-cliente/fotos-publicaveis/joao-garcia-hero-site-real.png. TODO: aprovação do João antes de publicar.
+  hero: { src: "/images/joao-garcia-hero-real.png", width: 1581, height: 2159, alt: "João Garcia de terno azul-marinho, camisa branca e gravata vinho escura, sentado com as mãos cruzadas, sorrindo" },
   atendimento: { src: "/images/joao-garcia-atendimento.png", width: 1536, height: 1024, alt: "João Garcia conversando com um cliente à mesa do escritório" },
-  sobre: { src: "/images/joao-garcia-sobre.png", width: 1122, height: 1402, alt: "João Garcia de terno azul-marinho e camisa branca, sorrindo" },
+  // Fotos enviadas pelo Leite em 28/11/2026 (material-cliente/recebido/imagens), em JPEG como vieram.
+  sobre: { src: "/images/joao-garcia-poltrona.jpg", width: 1288, height: 1600, alt: "João Garcia de terno cinza e gravata azul, sentado numa poltrona de couro no escritório" },
+  escritorio: { src: "/images/escritorio.jpg", width: 1358, height: 1600, alt: "Sala do escritório de João Garcia em Itajaí, com mesa de reunião e divisória de vidro" },
   leitura: { src: "/images/joao-garcia-leitura.png", width: 1536, height: 1024, alt: "João Garcia lendo um livro na poltrona do escritório" },
 } satisfies Record<string, Photo>;
