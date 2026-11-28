@@ -2,21 +2,11 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import { Check, ChevronRight, Coins, FileText, Landmark, Scale, ShieldCheck, Vault, Wallet, type LucideIcon } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { WhatsAppCta } from "@/components/layout/WhatsAppCta";
-import { services, subjectMessage, type ServiceIcon } from "@/lib/content";
+import { services, subjectMessage } from "@/lib/content";
 import { cn } from "@/lib/utils";
-
-const icons: Record<ServiceIcon, LucideIcon> = {
-  shield: ShieldCheck,
-  scale: Scale,
-  vault: Vault,
-  file: FileText,
-  coins: Coins,
-  wallet: Wallet,
-  landmark: Landmark,
-};
 
 const all = [services.featured, ...services.items];
 type Item = (typeof all)[number];
@@ -33,19 +23,11 @@ function PanelFrame({ className, id, children }: { className?: string; id?: stri
 
 // A resposta ao caso escolhido, em três passos de leitura: o serviço, o que o João faz e o que entra.
 function PanelBody({ item, id, className }: { item: Item; id?: string; className?: string }) {
-  const Icon = icons[item.icon];
   return (
     <div id={id} className={cn("relative flex flex-col", className)}>
-      <div className="flex items-center gap-4">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-full border border-gold/50 p-1">
-          <span className="flex size-full items-center justify-center rounded-full bg-navy-line text-gold">
-            <Icon aria-hidden="true" className="size-5" />
-          </span>
-        </span>
-        <div>
-          <p className="text-small font-semibold text-gold">{services.panelLabel}</p>
-          <h3 className="mt-1 text-lead font-semibold">{item.name}</h3>
-        </div>
+      <div>
+        <p className="text-small font-semibold text-gold">{services.panelLabel}</p>
+        <h3 className="mt-1 text-lead">{item.name}</h3>
       </div>
       <p className="mt-5 max-w-[56ch] text-mist">{item.detail}</p>
       <div className="mt-5 border-t border-navy-line pt-5">
@@ -90,7 +72,6 @@ export function Services() {
             />
             <ul className="relative lg:grid lg:auto-rows-fr">
               {all.map((item, index) => {
-                const Icon = icons[item.icon];
                 const selected = index === active;
                 return (
                   <li key={item.hook} data-reveal className="flex flex-col border-navy/15 not-first:border-t">
@@ -104,7 +85,6 @@ export function Services() {
                         selected ? "bg-navy text-ivory lg:delay-200" : "hover:bg-tone/60",
                       )}
                     >
-                      <Icon aria-hidden="true" className={cn("size-5 shrink-0 transition-colors duration-300", selected ? "text-gold" : "text-gold-deep")} />
                       <span className="flex-1">{item.hook}</span>
                       <ChevronRight
                         aria-hidden="true"

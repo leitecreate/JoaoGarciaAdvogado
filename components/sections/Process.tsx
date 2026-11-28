@@ -7,19 +7,15 @@ export function Process() {
   return (
     <section id="como-funciona" aria-labelledby="como-funciona-titulo" data-reveal-group className="px-gutter py-section xl:px-20">
       <SectionHeading id="como-funciona-titulo" title={process.title} intro={process.intro} />
-      <ol className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Etapas como num documento: filete fino, numeral em serifa e o texto. Sem círculos nem linha do tempo. */}
+      <ol className="mx-auto mt-14 grid max-w-(--container-page) gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
         {process.steps.map((step, index) => (
-          <li key={step.name} data-reveal className="relative flex gap-5 xl:flex-col xl:gap-0">
-            {index < process.steps.length - 1 && (
-              <span aria-hidden="true" className="absolute top-6 right-[-1.5rem] left-14 hidden h-0.5 bg-gold xl:block" />
-            )}
-            <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy font-bold text-gold">
+          <li key={step.name} data-reveal className="border-t border-navy/20 pt-5">
+            <span aria-hidden="true" className="font-display text-head leading-none text-gold-deep">
               {index + 1}
             </span>
-            <div className="xl:mt-5 xl:pr-4">
-              <h3 className="text-lead font-semibold">{step.name}</h3>
-              <p className="mt-2 text-navy-soft">{step.text}</p>
-            </div>
+            <h3 className="mt-4 text-lead">{step.name}</h3>
+            <p className="mt-2 text-navy-soft">{step.text}</p>
           </li>
         ))}
       </ol>

@@ -42,7 +42,7 @@ export function Reviews() {
             ))}
           </span>
         </div>
-        <h2 id="avaliacoes-titulo" data-reveal className="mt-6 text-head font-medium">
+        <h2 id="avaliacoes-titulo" data-reveal className="mt-6 text-head">
           {reviewsSection.title}
         </h2>
         <span aria-hidden="true" className="mt-5 h-px w-full max-w-sm bg-navy-line" />

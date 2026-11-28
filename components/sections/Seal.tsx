@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Seal({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn("relative block", className)}>
-      <svg viewBox="0 0 160 160" className="size-full motion-safe:animate-spin-slow">
+      <svg viewBox="0 0 160 160" className="size-full">
         <circle cx="80" cy="80" r="79" className="fill-navy" />
         <circle cx="80" cy="80" r="52" className="fill-navy-raised" />
         <defs>

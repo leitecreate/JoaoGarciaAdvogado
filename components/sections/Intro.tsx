@@ -16,8 +16,8 @@ export function Intro() {
         </div>
       </div>
       <div className="flex flex-col justify-center px-gutter pt-8 lg:pr-edge lg:pl-8 lg:pt-0">
-        <h2 id="intro-titulo" data-reveal className="text-head font-semibold">
-          {intro.title} <span className="text-gold-deep">{intro.titleAccent}</span>
+        <h2 id="intro-titulo" data-reveal className="text-head">
+          {intro.title}
         </h2>
         <p data-reveal className="mt-4 text-navy-soft">
           {intro.body}

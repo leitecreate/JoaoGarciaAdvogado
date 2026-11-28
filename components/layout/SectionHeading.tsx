@@ -18,7 +18,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("flex flex-col gap-4", align === "center" ? "mx-auto max-w-3xl items-center text-center" : "items-start", className)}>
-      <h2 id={id} data-reveal className="text-head font-semibold">
+      <h2 id={id} data-reveal className="text-head">
         {title}
       </h2>
       {intro && (

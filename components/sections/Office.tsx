@@ -1,6 +1,5 @@
 import { Clock, MapPin } from "lucide-react";
 import { Notch } from "@/components/layout/Notch";
-import { ScrollWord } from "@/components/motion/ScrollMotion";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { WhatsAppCta } from "@/components/layout/WhatsAppCta";
 import { MapRays } from "@/components/sections/MapRays";
@@ -13,7 +12,6 @@ export function Office() {
   return (
     <section id="atendimento" aria-labelledby="atendimento-titulo" data-reveal-group className="on-dark bg-deep relative isolate py-section text-ivory">
       <Notch href="#atendimento" label="Descer para o atendimento" />
-      <ScrollWord word="ATENDIMENTO" />
       <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div data-reveal="image" className="relative mx-auto w-full max-w-lg">
           <svg

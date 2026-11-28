@@ -16,7 +16,7 @@ export function Differentials() {
               className="relative w-full rounded-sm border border-navy-line bg-navy py-5 pr-5 pl-7 sm:w-[calc(50%-0.375rem)] lg:w-[calc(33.333%-0.5rem)]"
             >
               <span aria-hidden="true" className="absolute top-5 -left-px h-8 w-1.5 rounded-r-sm bg-gold" />
-              <h3 className="text-body font-bold tracking-normal">{item.name}</h3>
+              <h3 className="text-lead">{item.name}</h3>
               <p className="mt-1 text-mist">{item.text}</p>
             </li>
           ))}

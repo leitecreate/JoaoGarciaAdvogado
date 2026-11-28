@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { MapPin, Scale, ShieldCheck } from "lucide-react";
+import { MapPin, ShieldCheck } from "lucide-react";
 import { GoogleIcon, StarRow } from "@/components/layout/Icons";
 import { WhatsAppCta } from "@/components/layout/WhatsAppCta";
 import { Parallax } from "@/components/motion/ScrollMotion";
 import { HeroFrame } from "@/components/sections/HeroFrame";
-import { Seal } from "@/components/sections/Seal";
 import { hero } from "@/lib/content";
 import { photos } from "@/lib/images";
 import { reviewProfile } from "@/lib/reviews";
@@ -43,18 +42,12 @@ export function Hero() {
           <StarRow className="text-gold" />
           <span className="sr-only">cinco estrelas, abrir o perfil</span>
         </a>
-        <p className={`${enter} inline-flex min-h-12 items-center gap-3 rounded-full border border-navy-line bg-navy-raised/60 py-1.5 pr-5 pl-1.5 text-small tracking-[0.08em] uppercase xl:hidden`}>
-          <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-line ring-1 ring-gold/60 ring-offset-2 ring-offset-navy">
-            <Scale className="size-4.5 text-gold" />
-          </span>
-          Advocacia empresarial
-        </p>
-        <h1 id="hero-titulo" className="mt-6 text-hero font-medium xl:mt-3">
-          {[...hero.title, hero.titleAccent].map((line, index) => (
+        <h1 id="hero-titulo" className="text-hero xl:mt-3">
+          {hero.title.map((line, index) => (
             <span key={line} className="-mb-2 block overflow-hidden pb-2">
               <span
                 style={{ animationDelay: `${index * 110}ms` }}
-                className={`block motion-safe:animate-line-up sm:whitespace-nowrap ${line === hero.titleAccent ? "text-gold" : ""}`}
+                className="block motion-safe:animate-line-up sm:whitespace-nowrap"
               >
                 {line}
               </span>
@@ -81,11 +74,6 @@ export function Hero() {
         </p>
       </div>
 
-      {/* Filetes de luz no ângulo do recorte do hero, como as linhas da referência Laurence. */}
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-y-0 right-0 hidden h-full w-3/5 text-ivory xl:block">
-        <path d="M18 100L100 18M40 100L100 40M58 100L100 58" stroke="currentColor" strokeOpacity={0.06} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-      </svg>
-
       {/* Retrato recortado: passa da base do hero, que o corta, e assim a descida do parallax nunca mostra o fim da foto. */}
       <Parallax className="relative mx-auto max-w-md xl:absolute xl:top-4 xl:right-[6%] xl:mx-0 xl:aspect-[1581/2159] xl:h-[106%] xl:max-w-none">
         {/* luz de recorte: separa o terno marinho do fundo marinho */}
@@ -107,7 +95,6 @@ export function Hero() {
           </span>
           {site.registry.body} {site.registry.number}
         </p>
-        <Seal className="absolute top-[24%] right-[-8%] hidden size-36 xl:block" />
       </Parallax>
     </section>
   );

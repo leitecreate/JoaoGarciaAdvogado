@@ -11,7 +11,7 @@ import { mapsUrl, site, whatsappUrl } from "@/lib/site";
 const itemClass = "flex min-h-9 items-start gap-3 py-1.5";
 const linkClass = `${itemClass} transition-colors hover:text-gold`;
 const iconClass = "mt-0.5 size-5 shrink-0 text-gold";
-const titleClass = "text-small font-semibold tracking-wide text-gold uppercase";
+const titleClass = "font-sans text-small font-semibold tracking-wide text-gold uppercase";
 
 // Em toda a largura do site: quatro colunas (a chamada fica na seção de contato, logo acima). No fim, uma barra só
 // com o legal, as áreas atendidas (recolhidas) e o crédito.

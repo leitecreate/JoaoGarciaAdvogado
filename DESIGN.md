@@ -35,15 +35,16 @@ PNG, e a única compressão é a do `next/image` (q90, em `next.config.ts`).
 | `navy-soft` (`muted-foreground`) | #4B5368 | texto secundário no claro |
 | `mist` | #C9CEDB | texto secundário no escuro, listras do mapa |
 | `tone` (`muted`) | #E6E4DB | selos e card de ação no claro |
-| `gold` (`primary`) | #C4AC78 | a ação, última linha do hero, detalhes no escuro |
+| `gold` (`primary`) | #C4AC78 | a ação e detalhes no escuro (nunca em palavra de título) |
 | `gold-deep` (`ring`) | #7D6234 | foco e estrelas sobre o claro |
 
 Ouro como texto só sobre o marinho. Sobre o claro, o ouro escuro.
 
 ## Tipografia
-- **Manrope** variável, local (`app/fonts/manrope-latin.woff2`, licença OFL ao lado). Local porque `next/font/google` já
+- **Source Serif 4** (OFL, `app/fonts/source-serif-4-latin.woff2`, licença ao lado) em h1, h2 e h3, peso 500, sem aperto de letra: tom de documento, institucional (28/11/2026). Nenhuma palavra de título em outra cor.
+- **Manrope** variável, local, no texto corrido, botões e rótulos (`app/fonts/manrope-latin.woff2`, licença OFL ao lado). Local porque `next/font/google` já
   quebrou build de cliente na Vercel. O logo segue em romanas, como na marca v4.
-- Seis tamanhos: `text-giant` só na palavra de fundo; `text-small` 14px · `text-body` 16–17px · `text-lead` 19–22px · `text-head` 28–44px · `text-hero` 30–60px
+- Cinco tamanhos: `text-small` 14px · `text-body` 16–17px · `text-lead` 19–22px · `text-head` 28–44px · `text-hero` 30–60px
 
 ## Espaço, forma e movimento
 - Moldura: utilitário `shell` (largura máxima `--container-page`, 76rem, com `px-gutter`)
@@ -52,10 +53,10 @@ Ouro como texto só sobre o marinho. Sobre o claro, o ouro escuro.
 - Fundo escuro: `bg-deep` (marinho com brilho azul) ou `bg-navy`/`bg-navy-raised` para dar um degrau entre seções vizinhas
 - Botão: `WhatsAppCta` (dourado, com o ícone em círculo claro)
 - Movimento (referência gmv.adv.br, tokens `--animate-*` no `globals.css`):
-  - Hero: título sobe linha por linha, foto desce mais devagar que a página, selo OAB flutua, selo redondo gira
-  - Rolagem: `RevealObserver` sobe textos e abre fotos de baixo para cima; palavra ATENDIMENTO anda de lado; pino do mapa pulsa e recebe raios dourados de vários pontos do Brasil, em ciclo (desenha, segura, o pino recolhe; `MapRays`)
+  - Hero: título sobe linha por linha, foto desce mais devagar que a página (o selo redondo fica parado, só no Sobre)
+  - Rolagem: `RevealObserver` sobe textos e abre fotos de baixo para cima; pino do mapa pulsa e recebe raios dourados de vários pontos do Brasil, em ciclo (desenha, segura, o pino recolhe; `MapRays`)
   - Avaliações: troca a cada 6s só quando visível; espera com o mouse ou foco e para de vez no primeiro toque ou clique (sem botão de pausa, a pedido do Leite)
-  - Botões: faixa de brilho a cada 5s e leve subida no hover
+  - Botões: sem brilho nem subida; só a troca de cor do hover
   - `prefers-reduced-motion`: tudo isso desliga, e o conteúdo nunca fica escondido sem script
 
 ## Composição
@@ -65,14 +66,14 @@ fotos encostam na borda da tela, de canto reto. São 4 fotos no site, uma delas 
 | Seção | Forma |
 |---|---|
 | Cabeçalho | Modelo Gustavo Vicelli nas cores do João: logo, links e "Entre em contato" com o número |
-| Hero | Retrato recortado à direita (fundo transparente, sobre o `bg-deep`) com luz de recorte atrás (`bg-halo`), a geometria da logo em traço fino que se desenha na entrada (`HeroFrame`, `--animate-draw`) e filetes diagonais de luz; título com a última linha em ouro, selo e recorte diagonal (Laurence) |
-| Apresentação | Faixa baixa (`min-h-band`): foto na borda da tela com corte diagonal (`clip-band`) e filete dourado paralelo; no celular a diagonal fica na base (`clip-band-base`). Ao lado, a mensagem do cliente com o fim em ouro escuro e a assinatura com a OAB |
-| Atuação | Pergunta e resposta, numa peça só. À esquerda, "Escolha o seu caso": 7 assuntos com filetes, e a faixa marinha com aba dourada desliza até o escolhido e se funde ao painel. À direita, "Como eu ajudo": nome do serviço, o que é feito e "O que entra", com o botão na base. O painel não repete o texto da lista. Os 7 painéis ficam empilhados na mesma célula, para a altura não saltar. No celular, o painel abre abaixo do item |
+| Hero | Retrato recortado à direita (fundo transparente, sobre o `bg-deep`) com luz de recorte atrás (`bg-halo`), a geometria da logo em traço fino que se desenha na entrada (`HeroFrame`, `--animate-draw`); título todo em marfim, em serifa, e recorte diagonal (Laurence) |
+| Apresentação | Faixa baixa (`min-h-band`): foto na borda da tela com corte diagonal (`clip-band`) e filete dourado paralelo; no celular a diagonal fica na base (`clip-band-base`). Ao lado, a ideia da mensagem do cliente e a assinatura com a OAB |
+| Atuação | Pergunta e resposta, numa peça só. À esquerda, "Situações": 7 assuntos com filetes, e a faixa marinha com aba dourada desliza até o escolhido e se funde ao painel. À direita, "Como atuo": nome do serviço, o que é feito e "Abrange", com o botão na base. O painel não repete o texto da lista. Os 7 painéis ficam empilhados na mesma célula, para a altura não saltar. No celular, o painel abre abaixo do item |
 | Rodapé | Toda a largura do site: chamada, quatro colunas com o mesmo ritmo (título dourado em caixa alta, itens com ícone) e símbolo no vão da chamada, longe do texto. Barra final única: ©, Privacidade, botão das áreas atendidas e crédito. O bloco de SEO (`seoFooter`) abre abaixo da barra: nunca virar texto invisível |
 | Avaliações | Modelo Laurence Possebon: selo com a nota e rostos, título central, fileira de cards de ponta a ponta com G do Google, setas e pontos. Sem o selo de verificado do widget deles, que afirmaria uma verificação que não existe |
-| Como funciona | Toda a largura do site, sem foto: 6 etapas em linha do tempo horizontal (grade de 3 em telas menores) |
+| Como funciona | Sem foto: 4 etapas como num documento, filete fino, numeral em serifa e texto (grade de 2 em telas menores) |
 | Sobre | Texto à esquerda, foto emoldurada à direita com selo no canto e OAB, como na referência Gustavo Vicelli |
-| O que me diferencia | 5 blocos com aba lateral, 3 + 2 centrados, como na referência Gustavo Vicelli |
+| Como trabalho | 5 blocos com aba lateral, 3 + 2 centrados, como na referência Gustavo Vicelli |
 | Outras áreas | 8 blocos com filete e aba lateral, e chamada para o WhatsApp |
 | Atendimento | Mapa em listras + endereço (Danilo) |
 | FAQ | Lista com divisórias |
@@ -101,9 +102,9 @@ sem dado do cliente, "o melhor advogado", "todo o Brasil", nomes de parceiros, p
 ## Regras da casa dispensadas de propósito (`inspect.mjs --allow`)
 Pedido do Leite: seguir as referências de perto. Estas regras da taste-skill ficam suspensas neste projeto.
 `headline-lines` (só o título do hero, 3 linhas como na referência) · `eyebrow` (nota do Google acima do título do hero) · `gradient` (`bg-deep`) · `hairline`
-(linha sob o título do hero, divisórias das listas) · `shadow` (botão fixo do WhatsApp) · `icon-cards` (cards de avaliação com avatar e linhas da Atuação) · `outlined-box` (blocos das outras áreas e dos diferenciais, pedidos pelo Leite) · `edge-text` (cards do carrossel cortados na borda, como na referência Laurence) · `covered-text` (palavra decorativa ATENDIMENTO atrás do mapa, como na referência Gustavo Vicelli).
+(linha sob o título do hero, divisórias das listas) · `shadow` (botão fixo do WhatsApp) · `icon-cards` (cards de avaliação com avatar e linhas da Atuação) · `outlined-box` (blocos das outras áreas e dos diferenciais, pedidos pelo Leite) · `edge-text` (cards do carrossel cortados na borda, como na referência Laurence).
 
-Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (a Manrope foi escolha do Leite), `side-scroll`
+Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (Manrope no texto foi escolha do Leite; títulos em Source Serif 4), `side-scroll`
 (carrossel, tem botões), `no-footage` (não há vídeo identificado do cliente; ele se ofereceu para gravar).
 
 ## Suposições do briefing

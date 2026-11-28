@@ -11,7 +11,7 @@ export function About() {
     <section id="sobre" aria-labelledby="sobre-titulo" data-reveal-group className="on-dark bg-deep overflow-x-clip py-section text-ivory">
       <div className="shell grid items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
         <div>
-          <h2 id="sobre-titulo" data-reveal className="text-head font-semibold">
+          <h2 id="sobre-titulo" data-reveal className="text-head">
             {about.title}
           </h2>
           <span aria-hidden="true" className="mt-4 block h-0.5 w-20 bg-gold" />

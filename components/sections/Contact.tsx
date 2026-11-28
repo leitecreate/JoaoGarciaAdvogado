@@ -10,7 +10,7 @@ export function Contact() {
       <Image src={photos.leitura.src} alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/85" />
       <div className="shell flex flex-col items-center text-center">
-        <h2 id="contato-titulo" data-reveal className="text-head font-semibold">
+        <h2 id="contato-titulo" data-reveal className="text-head">
           {contact.title}
         </h2>
         <p data-reveal className="mt-3 max-w-[56ch] text-mist">

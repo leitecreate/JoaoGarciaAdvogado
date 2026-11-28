@@ -14,6 +14,14 @@ const manrope = localFont({
   display: "swap",
 });
 
+// Títulos: Source Serif 4 (OFL, licença ao lado). Serifa de documento, sóbria, para o tom institucional.
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
+  variable: "--font-serif",
+  weight: "200 900",
+  display: "swap",
+});
+
 const title = `${site.name} | ${site.tagline}`;
 
 export const metadata: Metadata = {
@@ -39,7 +47,7 @@ export const viewport: Viewport = { themeColor: "#101728" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={manrope.variable}>
+    <html lang="pt-BR" className={`${manrope.variable} ${sourceSerif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(legalServiceJsonLd())} />
         {children}
