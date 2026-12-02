@@ -1,6 +1,6 @@
 // Avaliações públicas do perfil do Google, transcritas dos prints enviados pelo Leite em 06/11/2026.
 // Texto como publicado; emojis removidos. Nota e total conferidos em 31/10/2026.
-// TODO: confirmar com o João a autorização para exibir nomes, trechos e fotos.
+// Nomes, trechos e fotos autorizados pelo João em 29/11/2026 (ficha).
 // TODO: faltam 32 das 56 avaliações do perfil, se a ideia for colocar todas. Quatro foram retiradas por pedido do Leite em
 // 06/11/2026 (Provimento 205/2021 da OAB: vitória, resultado, "o melhor advogado"): não recolocar.
 // Em 28/11/2026 saíram mais cinco: Gustavo Rodrigues ("perfeito no que faz"), Wesley Antunes Sousa ("conseguiu resolver

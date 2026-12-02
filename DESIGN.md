@@ -66,14 +66,13 @@ fotos encostam na borda da tela, de canto reto. São 4 fotos no site, uma delas 
 | Seção | Forma |
 |---|---|
 | Cabeçalho | Modelo Gustavo Vicelli nas cores do João: logo, links e "Entre em contato" com o número |
-| Hero | Retrato recortado à direita (fundo transparente, sobre o `bg-deep`) com luz de recorte atrás (`bg-halo`), a geometria da logo em traço fino que se desenha na entrada (`HeroFrame`, `--animate-draw`); título todo em marfim, em serifa, e recorte diagonal (Laurence) |
+| Hero | O nome ("João Garcia · Advogado", em ouro, com o filete da assinatura) acima do título, em todas as larguras (01/12/2026: a marca é ele); nota do Google sob o botão. Retrato recortado à direita (fundo transparente, sobre o `bg-deep`) com luz de recorte atrás (`bg-halo`), a geometria da logo em traço fino que se desenha na entrada (`HeroFrame`, `--animate-draw`); título todo em marfim, em serifa, e recorte diagonal (Laurence) |
 | Apresentação | Faixa baixa (`min-h-band`): foto na borda da tela com corte diagonal (`clip-band`) e filete dourado paralelo; no celular a diagonal fica na base (`clip-band-base`). Ao lado, a ideia da mensagem do cliente e a assinatura com a OAB |
 | Atuação | Pergunta e resposta, numa peça só. À esquerda, "Situações": 7 assuntos com filetes, e a faixa marinha com aba dourada desliza até o escolhido e se funde ao painel. À direita, "Como atuo": nome do serviço, o que é feito e "Abrange", com o botão na base. O painel não repete o texto da lista. Os 7 painéis ficam empilhados na mesma célula, para a altura não saltar. No celular, o painel abre abaixo do item |
 | Rodapé | Toda a largura do site: chamada, quatro colunas com o mesmo ritmo (título dourado em caixa alta, itens com ícone) e símbolo no vão da chamada, longe do texto. Barra final única: ©, Privacidade, botão das áreas atendidas e crédito. O bloco de SEO (`seoFooter`) abre abaixo da barra: nunca virar texto invisível |
 | Avaliações | Modelo Laurence Possebon: selo com a nota e rostos, título central, fileira de cards de ponta a ponta com G do Google, setas e pontos. Sem o selo de verificado do widget deles, que afirmaria uma verificação que não existe |
 | Como funciona | Sem foto: 4 etapas como num documento, filete fino, numeral em serifa e texto (grade de 2 em telas menores) |
 | Sobre | Texto à esquerda, foto emoldurada à direita com selo no canto e OAB, como na referência Gustavo Vicelli |
-| Como trabalho | 5 blocos com aba lateral, 3 + 2 centrados, como na referência Gustavo Vicelli |
 | Outras áreas | 8 blocos com filete e aba lateral, e chamada para o WhatsApp |
 | Atendimento | Mapa em listras + endereço (Danilo) |
 | FAQ | Lista com divisórias |
@@ -101,7 +100,7 @@ sem dado do cliente, "o melhor advogado", "todo o Brasil", nomes de parceiros, p
 
 ## Regras da casa dispensadas de propósito (`inspect.mjs --allow`)
 Pedido do Leite: seguir as referências de perto. Estas regras da taste-skill ficam suspensas neste projeto.
-`headline-lines` (só o título do hero, 3 linhas como na referência) · `eyebrow` (nota do Google acima do título do hero) · `gradient` (`bg-deep`) · `hairline`
+`headline-lines` (só o título do hero, 3 linhas como na referência) · `eyebrow` (nome do João acima do título do hero) · `gradient` (`bg-deep`) · `hairline`
 (linha sob o título do hero, divisórias das listas) · `shadow` (botão fixo do WhatsApp) · `icon-cards` (cards de avaliação com avatar e linhas da Atuação) · `outlined-box` (blocos das outras áreas e dos diferenciais, pedidos pelo Leite) · `edge-text` (cards do carrossel cortados na borda, como na referência Laurence).
 
 Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (Manrope no texto foi escolha do Leite; títulos em Source Serif 4), `side-scroll`
@@ -112,6 +111,6 @@ Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (Manrope no
 - Foto do hero: retrato gerado no Gemini a partir de fotos reais e recortado no Photoroom (28/11/2026), `public/images/joao-garcia-hero.webp` 920×1150; original em `material-cliente/fotos-publicaveis/joao-garcia-hero-site.png`. Aguarda aprovação do cliente.
 - Selo "Nota 5,0" e avaliações como estavam no perfil em 31/10/2026. TODO: confirmar autorização com o João
 - Mapa do Brasil com pino em Itajaí: o briefing diz "outras localidades" a distância, sem fixar abrangência. TODO: o João confirmar
-- Pontos de "O que me diferencia", frases de abertura da Atuação e lista "tenha em mãos" escritos pelo estúdio. TODO: o João confirmar
+- Frases de abertura da Atuação e lista "tenha em mãos" escritas pelo estúdio. TODO: o João confirmar. ("Como trabalho" saiu em 01/12/2026: repetia o hero, a apresentação e o Sobre.)
 - Horário não publicado: o cliente informou 07h às 22h sem os dias
 - Blog das referências ficou de fora: não há conteúdo

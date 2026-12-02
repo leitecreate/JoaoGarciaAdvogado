@@ -8,7 +8,6 @@ import { Services } from "@/components/sections/Services";
 import { Reviews } from "@/components/sections/Reviews";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
-import { Differentials } from "@/components/sections/Differentials";
 import { Network } from "@/components/sections/Network";
 import { Office } from "@/components/sections/Office";
 import { Faq } from "@/components/sections/Faq";
@@ -26,7 +25,6 @@ export default function Home() {
         <Reviews />
         <Process />
         <About />
-        <Differentials />
         <Network />
         <Office />
         <Faq />

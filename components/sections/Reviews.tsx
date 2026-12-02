@@ -19,7 +19,6 @@ function Avatar({ review, className }: { review: Review; className?: string }) {
 }
 
 // Modelo da referência Laurence Possebon: selo com a nota, fileira de cards de ponta a ponta, setas e pontos.
-// TODO: antes de publicar, confirmar com o João a autorização para exibir nomes e trechos.
 export function Reviews() {
   return (
     <section id="avaliacoes" aria-labelledby="avaliacoes-titulo" data-reveal-group className="on-dark bg-deep relative py-section text-ivory">

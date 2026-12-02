@@ -3,7 +3,14 @@ node_modules/
 out/
 .vercel/
 .env*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts
 npm-debug.log*
 .DS_Store
+
+# cloudflare (adaptador OpenNext e wrangler)
+/.open-next/
+/.wrangler/
+.dev.vars*
+!.dev.vars.example

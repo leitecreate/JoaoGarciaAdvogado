@@ -30,7 +30,7 @@ export function Footer() {
         <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1fr_0.8fr_1.3fr_1.5fr] lg:gap-14">
           <div>
             <Image src="/brand/logo-clara.svg" alt={`${site.name}, advogado`} width={212} height={276} className="h-28 w-auto" />
-            <p className="mt-4 font-semibold">{site.legalName}</p>
+            <p className="mt-4 font-semibold">{site.brand}</p>
             <p className="text-mist">
               {site.registry.body} {site.registry.number}
             </p>

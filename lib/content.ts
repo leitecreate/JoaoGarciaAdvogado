@@ -14,9 +14,10 @@ export const hero = {
 };
 
 export const intro = {
-  // Ideia da mensagem escrita pelo próprio cliente no briefing ("meu compromisso é encontrar soluções").
+  // O conceito do João no briefing ("Eu resolvo": ser o primeiro ponto de contato do empresário e buscar a solução ou o
+  // encaminhamento adequado), dito como compromisso e não como promessa de resultado (Provimento 205/2021).
   title: "Meu compromisso é encontrar soluções",
-  body: "Atuo na defesa de direitos, na proteção do patrimônio e na segurança jurídica de empresas. Cada caso recebe orientação e estratégia próprias e, quando o assunto exige, o apoio de uma rede de profissionais de confiança.",
+  body: "Seja qual for a questão jurídica da sua empresa, o primeiro contato é comigo. Cuido diretamente das áreas em que atuo e, quando o caso pede outra especialidade, faço o primeiro atendimento e indico um advogado de confiança, com a sua concordância.",
 };
 
 // Os sete serviços, na ordem pedida no briefing. O hook é a situação que leva o empresário a procurar o João
@@ -33,7 +34,7 @@ export const services = {
     name: "Assessoria Jurídica Preventiva e Consultoria Mensal",
     hook: "Assessoria jurídica mensal",
     detail:
-      "Acompanhamento jurídico contínuo, com reuniões periódicas e consulta sempre que uma decisão da empresa envolver risco. O objetivo é identificar e tratar os problemas antes que se tornem prejuízo ou processo.",
+      "Acompanhamento jurídico contínuo, com reuniões periódicas e consulta sempre que uma decisão da empresa envolver risco. O objetivo é identificar e tratar os problemas cedo, para reduzir o risco de prejuízo ou de processo.",
     topic: "assessoria jurídica mensal",
     topics: ["Consultorias periódicas", "Auditorias jurídicas internas", "Análise de riscos", "Orientação sobre obrigações legais", "Revisão de procedimentos"],
   },
@@ -50,7 +51,7 @@ export const services = {
       name: "Renegociação de Dívidas e Reestruturação de Passivos",
       hook: "Conta bloqueada ou dívidas acumuladas",
       detail:
-        "Análise dos débitos da empresa, atuação em bloqueios de conta e negociação com os credores. O trabalho busca uma solução que preserve o caixa e permita à empresa continuar operando.",
+        "Análise dos débitos da empresa, atuação em bloqueios de conta e negociação com os credores. Cada alternativa é avaliada considerando o caixa da empresa e a continuidade da operação.",
       topic: "dívidas ou um bloqueio na conta da empresa",
       topics: ["Bloqueios de contas", "Acordos com credores", "Parcelamentos"],
     },
@@ -95,23 +96,14 @@ export const reviewsSection = {
   action: "Falar com o advogado",
 };
 
-export const care = {
-  title: "Como trabalho",
-  // TODO: o João confirmar a redação destes cinco pontos (tirados do briefing).
-  items: [
-    { name: "Atendimento pessoal", text: "Mensagens e reuniões são conduzidas por mim, em todas as áreas, sem intermediários." },
-    { name: "Linguagem clara", text: "Cada alternativa é explicada em termos simples, com os riscos envolvidos, para que você decida com segurança." },
-    { name: "Atuação preventiva", text: "Contratos, rotinas e riscos são tratados antes de se tornarem litígio." },
-    { name: "Proximidade com o negócio", text: "O acompanhamento é contínuo, e não apenas quando surge um problema." },
-    { name: "Rede de parceiros", text: "Quando o caso exige outra especialidade, indico um profissional de confiança, com a sua concordância." },
-  ],
-};
+// "Como trabalho" saiu em 01/12/2026 (site mais enxuto): os cinco pontos repetiam o hero, a apresentação e o Sobre.
+// O que era só dele (linguagem clara, sem juridiquês) foi para o Sobre.
 
 export const process = {
   title: "Como funciona o atendimento",
   intro: "O atendimento começa pelo que é urgente. Resolvida a urgência, a empresa passa a ser acompanhada como um todo.",
   steps: [
-    { name: "Primeiro contato", text: "Você descreve a situação pelo WhatsApp, em poucas linhas. A resposta é dada por mim." },
+    { name: "Primeiro contato", text: "Você descreve a situação pelo WhatsApp, em poucas linhas, e eu respondo." },
     { name: "Análise inicial", text: "Verifico prazos, valores e riscos imediatos e indico os documentos necessários. Não é preciso chegar com tudo organizado." },
     { name: "Estratégia", text: "Apresento as alternativas possíveis, como defesa, acordo ou negociação, com os riscos de cada uma, para a sua decisão." },
     { name: "Acompanhamento", text: "Conduzo o caso e informo o andamento de cada etapa. Ao final, avalio a empresa para evitar que o problema se repita." },
@@ -123,7 +115,7 @@ export const about = {
   paragraphs: [
     "Sou advogado empresarial em Itajaí, formado em Direito pela Univali e pós-graduando em Direito do Trabalho e Direito Previdenciário pela PUC Minas.",
     "Entendo que o trabalho jurídico mais útil a uma empresa é o realizado antes do problema. Por isso atuo junto às decisões do negócio: contratos, cobranças, dívidas e relações de trabalho.",
-    "O atendimento é conduzido por mim do início ao fim. Quando o caso exige outra especialidade, faço o primeiro atendimento e, com a sua concordância, indico um profissional de confiança.",
+    "Explico cada alternativa em termos simples, com os riscos e o efeito no caixa e na operação da empresa, para que você decida com segurança.",
   ],
   // TODO: atualizar a pós-graduação quando o João confirmar a conclusão.
   credentials: ["Direito pela Univali", "Pós em Direito do Trabalho e Previdenciário pela PUC Minas, em conclusão", "OAB/SC 71.983"],
@@ -187,7 +179,8 @@ export const faqSection = {
   title: "Perguntas frequentes",
 };
 
-// Cada resposta começa pela resposta curta ("Sim." ou "Não.") e só depois explica.
+// Cada resposta começa pela resposta curta ("Sim." ou "Não.") e só depois explica. Sem repetir as seções vizinhas
+// (01/12/2026: saíram "outras áreas", que está logo acima, e "como começo", que é a etapa 1 de Como funciona).
 // TODO: o João aprovar as duas perguntas novas (documentos e revisão de contrato), tiradas do fluxo do briefing.
 export const faqs = [
   {
@@ -217,16 +210,8 @@ export const faqs = [
     question: "Você atende empresas de outras cidades?",
     answer: "Sim. Atendo presencialmente em Itajaí e região e, a distância, empresas de outras cidades, com o mesmo contato direto.",
   },
-  {
-    question: "Você atende outras áreas do Direito?",
-    answer:
-      "Sim. Faço o primeiro atendimento e, quando a demanda exige outra especialidade, indico um profissional parceiro de confiança, com a sua concordância.",
-  },
-  {
-    question: "Como começo o atendimento?",
-    answer:
-      "Envie uma mensagem pelo WhatsApp com um breve relato do que aconteceu. A partir dessa conversa, indico os documentos necessários e definimos os próximos passos.",
-  },
+
+
 ];
 
 // Chamada final antes do rodapé. O rodapé não repete a chamada.

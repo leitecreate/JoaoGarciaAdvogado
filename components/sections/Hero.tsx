@@ -32,17 +32,13 @@ export function Hero() {
       {/* Abaixo de xl, a primeira tela segue o modelo do celular do estúdio (gmv.adv.br): tudo centralizado,
           selo, título, filete, texto em primeira pessoa, botão largo e a nota do Google logo abaixo. */}
       <div className="shell relative z-10 flex h-full flex-col items-center justify-center pt-10 pb-10 text-center xl:items-start xl:pt-0 xl:pb-notch xl:text-left">
-        <a
-          href={reviewProfile.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${enter} hidden min-h-11 flex-wrap items-center gap-x-2 text-body transition-colors hover:text-gold xl:inline-flex`}
-        >
-          Nota {reviewProfile.rating} no Google
-          <StarRow className="text-gold" />
-          <span className="sr-only">cinco estrelas, abrir o perfil</span>
-        </a>
-        <h1 id="hero-titulo" className="text-hero xl:mt-3">
+        {/* O nome do João abre o hero (01/12/2026): a marca é ele. Antes, no computador, aqui ficava a nota do Google,
+            que agora fica sob o botão em todas as larguras. O filete repete a assinatura da apresentação. */}
+        <p className={`${enter} flex items-center gap-3 text-body font-semibold text-gold`}>
+          <span aria-hidden="true" className="h-0.5 w-10 bg-gold" />
+          {site.brand}
+        </p>
+        <h1 id="hero-titulo" className="mt-3 text-hero">
           {hero.title.map((line, index) => (
             <span key={line} className="-mb-2 block overflow-hidden pb-2">
               <span
@@ -61,7 +57,7 @@ export function Hero() {
           href={reviewProfile.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${enter} mt-4 inline-flex min-h-11 items-center gap-2 text-small delay-300 xl:hidden`}
+          className={`${enter} mt-4 inline-flex min-h-11 items-center gap-2 text-small transition-colors delay-300 hover:text-gold`}
         >
           Nota {reviewProfile.rating} no
           <GoogleIcon className="size-4.5" />

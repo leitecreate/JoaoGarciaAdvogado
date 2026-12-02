@@ -1,0 +1,32 @@
+// Cloudflare Workers (adaptador OpenNext). Publicação: pelo GitHub (Workers Builds), nunca "deploy" do computador.
+// Comandos no painel: build "npx opennextjs-cloudflare build", deploy "npx opennextjs-cloudflare deploy".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "joaogarciaadv",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": [
+    // APIs do Node.js (exigido pelo adaptador)
+    "nodejs_compat",
+    // fetch só para endereços públicos
+    "global_fetch_strictly_public",
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      // o nome tem de ser igual ao "name" acima
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "joaogarciaadv",
+    },
+  ],
+  // otimização de imagem do next/image (q90) pelo Cloudflare Images
+  "images": {
+    "binding": "IMAGES",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

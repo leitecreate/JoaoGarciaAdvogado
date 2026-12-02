@@ -12,7 +12,7 @@ export function Intro() {
         <span aria-hidden="true" className="clip-band-base lg:clip-band absolute inset-0 bg-gold" />
         <span aria-hidden="true" className="clip-band-base lg:clip-band absolute inset-x-0 top-0 bottom-1 bg-background lg:right-1 lg:bottom-0" />
         <div className="clip-band-base lg:clip-band absolute inset-x-0 top-0 bottom-4 overflow-hidden lg:right-4 lg:bottom-0">
-          <Image src={photos.atendimento.src} alt={photos.atendimento.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[50%_8%]" />
+          <Image src={photos.mesa.src} alt={photos.mesa.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[50%_8%]" />
         </div>
       </div>
       <div className="flex flex-col justify-center px-gutter pt-8 lg:pr-edge lg:pl-8 lg:pt-0">

@@ -2,14 +2,17 @@
 // Origem: briefing respondido pelo cliente em 27/10/2026 (material-cliente/referencias/briefing-consolidado-institucional.md).
 export const site = {
   name: "João Garcia",
-  legalName: "João Garcia Advocacia",
+  brand: "João Garcia · Advogado",
+  // razão social da ficha (decisão de 18/11/2026): só no rodapé e no schema. TODO: CNPJ e registro da sociedade na OAB/SC.
+  legalName: "João Garcia Sociedade Individual de Advocacia",
   tagline: "Advogado empresarial em Itajaí",
   description:
     "Assessoria jurídica preventiva, contratos, cobranças e defesa em processos para micro, pequenas e médias empresas de Itajaí e região. OAB/SC 71.983.",
-  // TODO: confirmar o domínio definitivo. Este é o endereço da Vercel usado no site anterior, não conferido no ar.
-  url: "https://joaogarciaadv.vercel.app",
+  // Domínio: NEXT_PUBLIC_SITE_URL (na Cloudflare, cadastrar como variável de build). Sem ela, o endereço atual na Vercel.
+  // TODO: confirmar o domínio definitivo.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://joaogarciaadv.vercel.app",
   locale: "pt-BR",
-  updated: "2026-11-06", // data da última revisão do conteúdo (rodapé e sitemap)
+  updated: "2026-12-01", // data da última revisão do conteúdo (rodapé e sitemap)
 
   phone: "(47) 99719-9120",
   phoneE164: "+5547997199120",

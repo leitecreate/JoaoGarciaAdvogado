@@ -7,9 +7,9 @@ import { ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacidade",
-  description: `Como funcionam os dados e os canais de contato do site de ${site.legalName}.`,
+  description: `Como funcionam os dados e os canais de contato do site de ${site.brand}.`,
   alternates: { canonical: "/privacidade" },
-  openGraph: { url: "/privacidade", title: "Privacidade", locale: "pt_BR", type: "website", siteName: site.legalName, images: [ogImage] },
+  openGraph: { url: "/privacidade", title: "Privacidade", locale: "pt_BR", type: "website", siteName: site.brand, images: [ogImage] },
 };
 
 export default function PrivacyPage() {

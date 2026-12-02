@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: site.legalName,
+    siteName: site.brand,
     url: "/",
     title,
     description: site.description,
@@ -51,8 +51,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(legalServiceJsonLd())} />
         {children}
-        <Analytics />
-        <SpeedInsights />
+        {/* Métricas da Vercel só na Vercel: na Cloudflare o script não existe (daria 404). Lá, use o Web Analytics da
+            própria Cloudflare, ligado no painel, sem código. */}
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
