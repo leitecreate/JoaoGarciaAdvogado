@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Abertura } from "@/components/motion/Abertura";
 import { site } from "@/lib/site";
 import { jsonLdScript, legalServiceJsonLd, ogImage } from "@/lib/seo";
 import "./globals.css";
@@ -47,8 +48,14 @@ export const viewport: Viewport = { themeColor: "#101728" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${manrope.variable} ${sourceSerif.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${manrope.variable} ${sourceSerif.variable}`}
+      // o script da abertura põe data-abertura no html antes da hidratação
+      suppressHydrationWarning
+    >
       <body>
+        <Abertura />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(legalServiceJsonLd())} />
         {children}
         {/* Métricas da Vercel só na Vercel: na Cloudflare o script não existe (daria 404). Lá, use o Web Analytics da

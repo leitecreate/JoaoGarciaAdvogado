@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // A geometria da logo (dois quadrados girados e um reto) como cenário atrás do João, em traço fino.
 // Mesmas coordenadas de material-cliente/identidade/logo-original/gerar-logo.py. Os traços se desenham na entrada.
 const paths = [
@@ -18,8 +20,9 @@ export function HeroFrame({ className }: { className?: string }) {
           strokeWidth={1}
           strokeDasharray={1}
           vectorEffect="non-scaling-stroke"
-          style={{ animationDelay: `${300 + index * 250}ms` }}
-          className={`${path.className} motion-safe:animate-draw`}
+          // --atraso + hero-anima: com a abertura, os traços esperam a cortina subir (app/globals.css, bloco "Abertura")
+          style={{ "--atraso": `${300 + index * 250}ms` } as CSSProperties}
+          className={`${path.className} hero-anima motion-safe:animate-draw`}
         />
       ))}
     </svg>

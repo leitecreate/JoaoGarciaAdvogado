@@ -53,6 +53,10 @@ Ouro como texto só sobre o marinho. Sobre o claro, o ouro escuro.
 - Fundo escuro: `bg-deep` (marinho com brilho azul) ou `bg-navy`/`bg-navy-raised` para dar um degrau entre seções vizinhas
 - Botão: `WhatsAppCta` (dourado, com o ícone em círculo claro)
 - Movimento (referência gmv.adv.br, tokens `--animate-*` no `globals.css`):
+  - Abertura (03/12/2026, pedido do Leite): cortina marinha (o fundo do hero) com a logo se montando: os losangos e o
+    quadrado se desenham, o JG assenta, "JOÃO GARCIA" e "ADVOGADO" sobem por máscara; a cortina sobe e o hero entra por
+    baixo. ~2,3 s, uma vez por sessão, nunca com movimento reduzido nem sem JS (`components/motion/Abertura.tsx`, bloco
+    "Abertura" do `globals.css`). Toda entrada do hero leva `hero-anima` (o atraso próprio mais `--abertura-atraso`)
   - Hero: título sobe linha por linha, foto desce mais devagar que a página (o selo redondo fica parado, só no Sobre)
   - Rolagem: `RevealObserver` sobe textos e abre fotos de baixo para cima; pino do mapa pulsa e recebe raios dourados de vários pontos do Brasil, em ciclo (desenha, segura, o pino recolhe; `MapRays`)
   - Avaliações: troca a cada 6s só quando visível; espera com o mouse ou foco e para de vez no primeiro toque ou clique (sem botão de pausa, a pedido do Leite)

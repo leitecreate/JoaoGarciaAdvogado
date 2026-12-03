@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { MapPin, ShieldCheck } from "lucide-react";
 import { GoogleIcon, StarRow } from "@/components/layout/Icons";
@@ -9,7 +10,8 @@ import { photos } from "@/lib/images";
 import { reviewProfile } from "@/lib/reviews";
 import { site } from "@/lib/site";
 
-const enter = "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700 motion-reduce:animate-none";
+// hero-anima (app/globals.css, bloco "Abertura"): soma ao atraso de cada peça o da abertura, que ocupa a primeira visita
+const enter = "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700 motion-reduce:animate-none hero-anima";
 
 export function Hero() {
   return (
@@ -42,8 +44,8 @@ export function Hero() {
           {hero.title.map((line, index) => (
             <span key={line} className="-mb-2 block overflow-hidden pb-2">
               <span
-                style={{ animationDelay: `${index * 110}ms` }}
-                className="block motion-safe:animate-line-up sm:whitespace-nowrap"
+                style={{ "--atraso": `${index * 110}ms` } as CSSProperties}
+                className="hero-anima block motion-safe:animate-line-up sm:whitespace-nowrap"
               >
                 {line}
               </span>

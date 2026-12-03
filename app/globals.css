@@ -322,3 +322,109 @@
     display: none;
   }
 }
+
+/* ---------- Abertura (03/12/2026, pedido do Leite) ----------
+   Cortina marinha (o mesmo fundo do hero, bg-deep) em que a logo se monta (components/motion/Abertura.tsx). Só existe com
+   html[data-abertura], que o script liga antes da primeira pintura (uma vez por sessão, nunca com movimento reduzido).
+   Linha do tempo (~2,3 s): 0,1–1,2 s os traços se desenham · 0,45–1,1 s o JG assenta · 0,7–1,5 s "JOÃO GARCIA" e
+   "ADVOGADO" sobem por máscara · 1,45 s o miolo sai · 1,5–2,26 s a cortina sobe e o hero entra por baixo dela.
+   Fora das camadas do Tailwind de propósito: assim o atraso do hero vale sobre os utilitários de animação. */
+:root {
+  --abertura-atraso: 0ms;
+}
+html[data-abertura] {
+  --abertura-atraso: 1550ms; /* o hero espera a cortina */
+}
+/* entradas do hero (Hero.tsx, HeroFrame.tsx): o atraso de cada peça (--atraso, ou o delay-* do tw-animate) mais o da abertura */
+.hero-anima {
+  animation-delay: calc(var(--abertura-atraso) + var(--atraso, var(--tw-animation-delay, 0s)));
+}
+.abertura {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-abertura] .abertura {
+    position: fixed;
+    inset: 0;
+    z-index: 45; /* acima do cabeçalho (30) e do WhatsApp flutuante (40) */
+    display: grid;
+    place-items: center;
+    background-color: var(--navy);
+    background-image: radial-gradient(
+      70rem 40rem at 78% -10%,
+      color-mix(in oklab, var(--navy-glow) 75%, transparent),
+      transparent 70%
+    );
+    color: var(--gold);
+    animation: abertura-sobe 760ms cubic-bezier(0.76, 0, 0.24, 1) 1500ms both;
+  }
+}
+.abertura-miolo {
+  animation: abertura-miolo-sai 600ms cubic-bezier(0.55, 0, 0.75, 0.2) 1450ms both;
+}
+.abertura-logo {
+  width: clamp(10rem, 44vw, 13rem); /* "ADVOGADO" é a linha mais fina da logo: abaixo disso some */
+  height: auto;
+  overflow: visible;
+}
+.abertura-traco {
+  stroke-dasharray: 1;
+  animation: abertura-traco 900ms cubic-bezier(0.65, 0, 0.35, 1) 100ms both;
+}
+.abertura-traco:nth-of-type(2) {
+  animation-delay: 220ms;
+}
+.abertura-traco:nth-of-type(3) {
+  animation-delay: 340ms;
+}
+.abertura-jg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: abertura-peca 650ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both;
+}
+.abertura-nome,
+.abertura-cargo {
+  transform-box: fill-box;
+  animation: abertura-sobe-mascara 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+}
+.abertura-cargo {
+  animation-delay: 820ms;
+}
+@keyframes abertura-traco {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes abertura-peca {
+  from {
+    opacity: 0;
+    transform: translateY(18%) scaleY(0.6);
+  }
+}
+@keyframes abertura-sobe-mascara {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(40%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes abertura-miolo-sai {
+  to {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+@keyframes abertura-sobe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
