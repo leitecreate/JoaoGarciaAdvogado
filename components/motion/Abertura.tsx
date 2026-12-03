@@ -1,10 +1,12 @@
 // Abertura (pedido do Leite, 03/12/2026): cortina marinha (o mesmo fundo do hero) em que a logo se monta. Os dois losangos e o quadrado se desenham, o JG
 // assenta, "JOÃO GARCIA" e "ADVOGADO" sobem por máscara; depois a cortina sobe e o hero entra por baixo dela.
-// Leve: só CSS e a logo inline (sem imagem, sem biblioteca), ~2,2 s, uma vez por sessão. Os caminhos são os de
-// public/brand/logo-clara.svg (o nome separado em duas linhas pela altura dos subcaminhos).
+// Leve: só CSS e a logo inline (sem imagem, sem biblioteca), ~1,4 s, uma vez por sessão (03/12/2026: era ~2,2 s, longo
+// para quem chega pela busca). Os caminhos são os de public/brand/logo-clara.svg (o nome separado em duas linhas pela
+// altura dos subcaminhos).
 // O script roda antes da primeira pintura e só liga a abertura (html[data-abertura]) se ainda não foi vista nesta aba e
-// se não há movimento reduzido. Sem JS, nada aparece. CSS em app/globals.css, bloco "Abertura".
-const liga = `try{if(!sessionStorage.getItem("abertura")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.abertura="";sessionStorage.setItem("abertura","1")}}catch(e){}`;
+// se não há movimento reduzido. Sem JS, nada aparece. Qualquer toque, tecla ou rolagem durante a abertura a encerra na
+// hora (a cortina some e o hero segue). CSS em app/globals.css, bloco "Abertura".
+const liga = `try{if(!sessionStorage.getItem("abertura")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement,ev=["pointerdown","keydown","wheel","touchstart"],tira=function(){ev.forEach(function(n){removeEventListener(n,pula,true)})},pula=function(){delete d.dataset.abertura;tira()};d.dataset.abertura="";sessionStorage.setItem("abertura","1");ev.forEach(function(n){addEventListener(n,pula,{capture:true,passive:true})});setTimeout(tira,1500)}}catch(e){}`;
 
 // os três traços da logo (losango de fora, losango de dentro, quadrado), com a hierarquia de espessura do original
 const tracos = [

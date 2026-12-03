@@ -55,8 +55,11 @@ Ouro como texto só sobre o marinho. Sobre o claro, o ouro escuro.
 - Movimento (referência gmv.adv.br, tokens `--animate-*` no `globals.css`):
   - Abertura (03/12/2026, pedido do Leite): cortina marinha (o fundo do hero) com a logo se montando: os losangos e o
     quadrado se desenham, o JG assenta, "JOÃO GARCIA" e "ADVOGADO" sobem por máscara; a cortina sobe e o hero entra por
-    baixo. ~2,3 s, uma vez por sessão, nunca com movimento reduzido nem sem JS (`components/motion/Abertura.tsx`, bloco
-    "Abertura" do `globals.css`). Toda entrada do hero leva `hero-anima` (o atraso próprio mais `--abertura-atraso`)
+    baixo. ~1,4 s (03/12/2026: era ~2,3 s, longo para quem chega pela busca), uma vez por sessão, nunca com movimento
+    reduzido nem sem JS; qualquer toque, tecla ou rolagem durante a abertura a encerra (`components/motion/Abertura.tsx`,
+    bloco "Abertura" do `globals.css`). Toda entrada do hero leva `hero-anima` (o atraso próprio mais `--abertura-atraso`)
+  - Da gmv.adv.br (medida no navegador em 03/12/2026) ficam só as entradas. As animações contínuas dela (palavras de
+    título em degradê, brilho passando nos botões, ícones flutuando, selo girando) ficam de fora pelo tom sóbrio (28/11)
   - Hero: título sobe linha por linha, foto desce mais devagar que a página (o selo redondo fica parado, só no Sobre)
   - Rolagem: `RevealObserver` sobe textos e abre fotos de baixo para cima; pino do mapa pulsa e recebe raios dourados de vários pontos do Brasil, em ciclo (desenha, segura, o pino recolhe; `MapRays`)
   - Avaliações: troca a cada 6s só quando visível; espera com o mouse ou foco e para de vez no primeiro toque ou clique (sem botão de pausa, a pedido do Leite)
@@ -65,22 +68,28 @@ Ouro como texto só sobre o marinho. Sobre o claro, o ouro escuro.
 
 ## Composição
 Pedido do Leite em 06/11/2026: **foco em conversão, cards só na Atuação, e nada da fórmula selo + título + duas colunas**. As seções mudam de forma entre si;
-fotos encostam na borda da tela, de canto reto. São 4 fotos no site, uma delas só como fundo do contato.
+fotos encostam na borda da tela, de canto reto. São 4 fotos no site; a da sala do escritório é fundo do hero e do contato.
+
+Ordem (03/12/2026, posicionamento de escritório para empresas): hero → apresentação → atuação → sobre → como funciona →
+avaliações → perguntas → atendimento → contato. "Sobre" logo depois da Atuação (a marca é o João). "Outras áreas do
+Direito" saiu da página: consumidor, família, bancário e criminal davam a ideia de quem faz de tudo; a apresentação diz
+que ele indica colegas para outras especialidades (texto das 8 áreas no commit c600bb4). Claro e escuro se alternam;
+Avaliações e Atendimento (escuros, com entalhe) vêm sempre depois de uma seção clara. OAB/SC 71.983 em três lugares:
+selo do hero, selo da foto do Sobre e rodapé.
 
 | Seção | Forma |
 |---|---|
 | Cabeçalho | Modelo Gustavo Vicelli nas cores do João: logo, links e "Entre em contato" com o número |
 | Hero | O nome ("João Garcia · Advogado", em ouro, com o filete da assinatura) acima do título, em todas as larguras (01/12/2026: a marca é ele); nota do Google sob o botão. Retrato recortado à direita (fundo transparente, sobre o `bg-deep`) com luz de recorte atrás (`bg-halo`), a geometria da logo em traço fino que se desenha na entrada (`HeroFrame`, `--animate-draw`); título todo em marfim, em serifa, e recorte diagonal (Laurence) |
-| Apresentação | Faixa baixa (`min-h-band`): foto na borda da tela com corte diagonal (`clip-band`) e filete dourado paralelo; no celular a diagonal fica na base (`clip-band-base`). Ao lado, a ideia da mensagem do cliente e a assinatura com a OAB |
+| Apresentação | Faixa baixa (`min-h-band`): foto na borda da tela com corte diagonal (`clip-band`) e filete dourado paralelo; no celular a diagonal fica na base (`clip-band-base`). Ao lado, o diferencial ("O primeiro contato jurídico da sua empresa", 03/12) e a assinatura "João Garcia · Advogado" |
 | Atuação | Pergunta e resposta, numa peça só. À esquerda, "Situações": 7 assuntos com filetes, e a faixa marinha com aba dourada desliza até o escolhido e se funde ao painel. À direita, "Como atuo": nome do serviço, o que é feito e "Abrange", com o botão na base. O painel não repete o texto da lista. Os 7 painéis ficam empilhados na mesma célula, para a altura não saltar. No celular, o painel abre abaixo do item |
 | Rodapé | Toda a largura do site: chamada, quatro colunas com o mesmo ritmo (título dourado em caixa alta, itens com ícone) e símbolo no vão da chamada, longe do texto. Barra final única: ©, Privacidade, botão das áreas atendidas e crédito. O bloco de SEO (`seoFooter`) abre abaixo da barra: nunca virar texto invisível |
 | Avaliações | Modelo Laurence Possebon: selo com a nota e rostos, título central, fileira de cards de ponta a ponta com G do Google, setas e pontos. Sem o selo de verificado do widget deles, que afirmaria uma verificação que não existe |
 | Como funciona | Sem foto: 4 etapas como num documento, filete fino, numeral em serifa e texto (grade de 2 em telas menores) |
-| Sobre | Texto à esquerda, foto emoldurada à direita com selo no canto e OAB, como na referência Gustavo Vicelli |
-| Outras áreas | 8 blocos com filete e aba lateral, e chamada para o WhatsApp |
+| Sobre | Texto à esquerda, foto emoldurada à direita com selo no canto e OAB, como na referência Gustavo Vicelli; a lista de formação sem a OAB (já está no selo) |
 | Atendimento | Mapa em listras + endereço (Danilo) |
 | FAQ | Lista com divisórias |
-| Contato | Centrado, sobre foto escurecida, com o seletor de assunto e o Instagram |
+| Contato | Centrado, sobre a foto da sala do escritório escurecida e desfocada como no hero (03/12; antes, a foto do João lendo cortava o rosto no nariz). A foto tem uma pessoa de costas junto à porta de vidro, sem confirmação de quem é: fica desfocada e enquadrada em 35% da altura, sem cortar a silhueta na cabeça de 375 a 2560 px. TODO: o João confirmar a origem da foto e quem aparece nela |
 | Entalhe | Quebra da referência Laurence na entrada de Avaliações e Atendimento: cantos recortados nas bordas da tela e mergulho curvo no centro, com a setinha que desce para a seção |
 
 ## Componentes de terceiros
@@ -105,7 +114,7 @@ sem dado do cliente, "o melhor advogado", "todo o Brasil", nomes de parceiros, p
 ## Regras da casa dispensadas de propósito (`inspect.mjs --allow`)
 Pedido do Leite: seguir as referências de perto. Estas regras da taste-skill ficam suspensas neste projeto.
 `headline-lines` (só o título do hero, 3 linhas como na referência) · `eyebrow` (nome do João acima do título do hero) · `gradient` (`bg-deep`) · `hairline`
-(linha sob o título do hero, divisórias das listas) · `shadow` (botão fixo do WhatsApp) · `icon-cards` (cards de avaliação com avatar e linhas da Atuação) · `outlined-box` (blocos das outras áreas e dos diferenciais, pedidos pelo Leite) · `edge-text` (cards do carrossel cortados na borda, como na referência Laurence).
+(linha sob o título do hero, divisórias das listas) · `shadow` (botão fixo do WhatsApp) · `icon-cards` (cards de avaliação com avatar e linhas da Atuação) · `outlined-box` (blocos dos diferenciais, pedidos pelo Leite) · `edge-text` (cards do carrossel cortados na borda, como na referência Laurence).
 
 Avisos mantidos: `palette-cream` (cor da marca v4), `font-not-dealt` (Manrope no texto foi escolha do Leite; títulos em Source Serif 4), `side-scroll`
 (carrossel, tem botões), `no-footage` (não há vídeo identificado do cliente; ele se ofereceu para gravar).

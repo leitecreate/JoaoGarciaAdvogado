@@ -7,8 +7,10 @@
 export const hero = {
   // Diz o que é e onde. TODO: o João aprovar.
   title: ["Advocacia empresarial", "em Itajaí"],
+  // 03/12/2026 (posicionamento de alto padrão, pedido do Leite): "empresas e seus sócios" no lugar de "micro, pequenas e
+  // médias empresas", que puxava a ideia de cliente pequeno. O porte continua dito no FAQ ("Quais empresas você atende?").
   supporting:
-    "Assessoria preventiva, contratos, cobranças e defesa em processos para micro, pequenas e médias empresas. O atendimento é conduzido por mim, do primeiro contato ao encerramento do caso.",
+    "Assessoria preventiva, contratos, cobranças e defesa em processos para empresas e seus sócios. O atendimento é conduzido por mim, do primeiro contato ao encerramento do caso.",
   action: "Falar com o advogado",
   location: "Presencial em Itajaí (SC) e a distância para outras cidades.",
 };
@@ -16,8 +18,10 @@ export const hero = {
 export const intro = {
   // O conceito do João no briefing ("Eu resolvo": ser o primeiro ponto de contato do empresário e buscar a solução ou o
   // encaminhamento adequado), dito como compromisso e não como promessa de resultado (Provimento 205/2021).
-  title: "Meu compromisso é encontrar soluções",
-  body: "Seja qual for a questão jurídica da sua empresa, o primeiro contato é comigo. Cuido diretamente das áreas em que atuo e, quando o caso pede outra especialidade, faço o primeiro atendimento e indico um advogado de confiança, com a sua concordância.",
+  // 03/12/2026: o título diz o diferencial (antes, "Meu compromisso é encontrar soluções", que serve para qualquer
+  // escritório). Com "Outras áreas do Direito" fora da página, é aqui que fica a indicação de colegas. TODO: o João aprovar.
+  title: "O primeiro contato jurídico da sua empresa",
+  body: "Seja qual for a questão, você fala diretamente comigo. Cuido das áreas em que atuo e, quando o caso pede outra especialidade, faço o primeiro atendimento e indico um advogado de confiança, com a sua concordância.",
 };
 
 // Os sete serviços, na ordem de prioridade do briefing (1º assessoria preventiva, 2º defesa, 3º proteção patrimonial,
@@ -119,52 +123,11 @@ export const about = {
     "Explico cada alternativa em termos simples, com os riscos e o efeito no caixa e na operação da empresa, para que você decida com segurança.",
   ],
   // TODO: atualizar a pós-graduação quando o João confirmar a conclusão.
-  credentials: ["Direito pela Univali", "Pós em Direito do Trabalho e Previdenciário pela PUC Minas, em conclusão", "OAB/SC 71.983"],
+  // A OAB saiu desta lista em 03/12/2026: aparece no selo da foto, ao lado (no site inteiro: hero, Sobre e rodapé).
+  credentials: ["Direito pela Univali", "Pós em Direito do Trabalho e Previdenciário pela PUC Minas, em conclusão"],
 };
 
-export const network = {
-  title: "Outras áreas do Direito",
-  intro:
-    "Para questões fora da área empresarial, faço o primeiro atendimento e, quando necessário, indico um advogado parceiro, sempre com a sua concordância.",
-  // Texto de cada área abre no clique (<details>): fica no HTML para o Google mesmo fechado.
-  // TODO: o João revisar o texto de cada área.
-  areas: [
-    {
-      name: "Direito do Trabalho",
-      text: "Demissão, verbas rescisórias, horas extras, assédio e acordos trabalhistas. Oriento trabalhadores e empregadores de Itajaí e região sobre direitos, prazos e alternativas para cada caso.",
-    },
-    {
-      name: "Direito Previdenciário",
-      text: "Aposentadoria, auxílio por incapacidade, auxílio-acidente, pensão por morte e benefícios negados pelo INSS. Analiso a situação e explico o que pode ser requerido e de que forma.",
-    },
-    {
-      name: "Civil e Contratual",
-      text: "Contratos de compra e venda, locação e prestação de serviço, cobranças, indenizações e conflitos entre particulares. Reviso documentos antes da assinatura e oriento quando um acordo é descumprido.",
-    },
-    {
-      name: "Família e Sucessões",
-      text: "Divórcio, pensão alimentícia, guarda, união estável, inventário e testamento. Atendimento inicial para compreender o caso e orientar os próximos passos, com discrição.",
-    },
-    {
-      name: "Direito Bancário",
-      text: "Juros abusivos, revisão de financiamentos e empréstimos, cobranças indevidas, negativação e renegociação de dívidas bancárias. Analiso o contrato e apresento as alternativas.",
-    },
-    {
-      name: "Direito do Consumidor",
-      text: "Produtos com defeito, serviços não prestados, cobranças indevidas, compras online, planos de saúde e companhias aéreas. Oriento sobre os direitos do consumidor e as medidas cabíveis.",
-    },
-    {
-      name: "Direito Tributário",
-      text: "Dívidas com a Receita, parcelamentos, autuações fiscais e planejamento tributário para pessoas e empresas. Avalio a situação e oriento sobre regularização e planejamento.",
-    },
-    {
-      name: "Direito Criminal, por parceiros",
-      text: "Inquéritos, defesa em processos criminais e acompanhamento em delegacia. Faço o primeiro contato e, com a sua concordância, encaminho o caso a um advogado criminalista parceiro.",
-    },
-  ],
-  action: "Falar sobre outra área",
-  topic: "outra área do Direito",
-};
+// "Outras áreas do Direito" (network) saiu da página em 03/12/2026; o texto das 8 áreas está no commit c600bb4.
 
 export const office = {
   title: "Atendimento presencial e a distância",

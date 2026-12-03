@@ -24,7 +24,8 @@ export function Intro() {
         </p>
         <p data-reveal className="mt-5 flex items-center gap-3 text-small font-semibold">
           <span aria-hidden="true" className="h-0.5 w-10 bg-gold" />
-          {site.name} · {site.registry.body} {site.registry.number}
+          {/* sem a OAB (03/12/2026): ela já está no selo do hero, no Sobre e no rodapé */}
+          {site.name} · Advogado
         </p>
       </div>
     </section>
