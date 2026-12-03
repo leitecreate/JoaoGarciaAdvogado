@@ -20,7 +20,8 @@ export const intro = {
   body: "Seja qual for a questão jurídica da sua empresa, o primeiro contato é comigo. Cuido diretamente das áreas em que atuo e, quando o caso pede outra especialidade, faço o primeiro atendimento e indico um advogado de confiança, com a sua concordância.",
 };
 
-// Os sete serviços, na ordem pedida no briefing. O hook é a situação que leva o empresário a procurar o João
+// Os sete serviços, na ordem de prioridade do briefing (1º assessoria preventiva, 2º defesa, 3º proteção patrimonial,
+// 4º contratos, 5º cobranças, 6º renegociação de dívidas, 7º tributário). Até 03/12/2026 a lista estava em outra ordem. O hook é a situação que leva o empresário a procurar o João
 // (resposta 11 do briefing), dita como assunto e não como pergunta. O detail diz o que é feito, em primeira pessoa,
 // sem prometer resultado. Os painéis ficam empilhados na mesma célula: manter cada detail em duas frases.
 // TODO: o João aprovar a descrição de cada serviço.
@@ -48,20 +49,12 @@ export const services = {
       topics: ["Reclamações trabalhistas", "Ações de cobrança e execuções", "Disputas contratuais"],
     },
     {
-      name: "Renegociação de Dívidas e Reestruturação de Passivos",
-      hook: "Conta bloqueada ou dívidas acumuladas",
+      name: "Proteção Patrimonial e Gestão de Riscos Empresariais",
+      hook: "Patrimônio da empresa e dos sócios",
       detail:
-        "Análise dos débitos da empresa, atuação em bloqueios de conta e negociação com os credores. Cada alternativa é avaliada considerando o caixa da empresa e a continuidade da operação.",
-      topic: "dívidas ou um bloqueio na conta da empresa",
-      topics: ["Bloqueios de contas", "Acordos com credores", "Parcelamentos"],
-    },
-    {
-      name: "Cobranças, Execuções e Recuperação de Créditos",
-      hook: "Clientes inadimplentes",
-      detail:
-        "Cobrança dos valores devidos à empresa, começando pela notificação e pela negociação. Quando não há acordo, a cobrança segue pela via judicial, por ação ou execução.",
-      topic: "um cliente que não paga",
-      topics: ["Cobrança extrajudicial", "Negociação e acordos", "Ações e execuções"],
+        "Análise da estrutura jurídica da empresa e da separação entre o patrimônio do negócio e o dos sócios. A partir dela, oriento medidas lícitas de proteção e de prevenção de conflitos.",
+      topic: "a proteção do patrimônio da empresa e dos sócios",
+      topics: ["Estrutura jurídica da empresa", "Patrimônio dos sócios", "Prevenção de conflitos"],
     },
     {
       name: "Elaboração, Revisão e Gestão de Contratos",
@@ -72,12 +65,20 @@ export const services = {
       topics: ["Comerciais e de serviços", "Fornecedores e colaboradores", "Parcerias"],
     },
     {
-      name: "Proteção Patrimonial e Gestão de Riscos Empresariais",
-      hook: "Patrimônio da empresa e dos sócios",
+      name: "Cobranças, Execuções e Recuperação de Créditos",
+      hook: "Clientes inadimplentes",
       detail:
-        "Análise da estrutura jurídica da empresa e da separação entre o patrimônio do negócio e o dos sócios. A partir dela, oriento medidas lícitas de proteção e de prevenção de conflitos.",
-      topic: "a proteção do patrimônio da empresa e dos sócios",
-      topics: ["Estrutura jurídica da empresa", "Patrimônio dos sócios", "Prevenção de conflitos"],
+        "Cobrança dos valores devidos à empresa, começando pela notificação e pela negociação. Quando não há acordo, a cobrança segue pela via judicial, por ação ou execução.",
+      topic: "um cliente que não paga",
+      topics: ["Cobrança extrajudicial", "Negociação e acordos", "Ações e execuções"],
+    },
+    {
+      name: "Renegociação de Dívidas e Reestruturação de Passivos",
+      hook: "Conta bloqueada ou dívidas acumuladas",
+      detail:
+        "Análise dos débitos da empresa, atuação em bloqueios de conta e negociação com os credores. Cada alternativa é avaliada considerando o caixa da empresa e a continuidade da operação.",
+      topic: "dívidas ou um bloqueio na conta da empresa",
+      topics: ["Bloqueios de contas", "Acordos com credores", "Parcelamentos"],
     },
     {
       name: "Regularização e Negociação de Débitos Tributários",
